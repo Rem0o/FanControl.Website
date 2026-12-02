@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SpinningLogo } from "./spinningLogo";
 import { Modal } from "./modal";
 import { PayPalDonateButton, StripeDonateButton } from "./donationButtons";
@@ -14,14 +14,23 @@ type DonationAmount = (typeof donationAmounts)[number] | "custom";
 export const DonationModal = ({ exitModal, onDownload }: DonationModalProps) => {
   const [secondsRemaining, setSecondsRemaining] = useState(4);
   const [selectedAmount, setSelectedAmount] = useState<DonationAmount>(10);
+  const downloadStartedRef = useRef(false);
+  const [downloadStarted, setDownloadStarted] = useState(false);
+
+  const startDownload = () => {
+    if (!onDownload || downloadStartedRef.current) return;
+    downloadStartedRef.current = true;
+    setDownloadStarted(true);
+    onDownload();
+  };
 
   useEffect(() => {
-    if (!onDownload) {
+    if (!onDownload || downloadStarted) {
       return;
     }
 
     if (secondsRemaining === 0) {
-      onDownload();
+      startDownload();
       return;
     }
 
@@ -31,7 +40,7 @@ export const DonationModal = ({ exitModal, onDownload }: DonationModalProps) => 
     );
 
     return () => window.clearTimeout(timeout);
-  }, [onDownload, secondsRemaining]);
+  }, [onDownload, secondsRemaining, downloadStarted]);
 
   const amount = selectedAmount === "custom" ? 0 : selectedAmount;
   const stripeAmount = selectedAmount === "custom" ? undefined : selectedAmount;
@@ -47,9 +56,16 @@ export const DonationModal = ({ exitModal, onDownload }: DonationModalProps) => 
           <div className="m-2 text-xl font-semibold">Thanks for downloading Fan Control!</div>
 
           <div className="mb-4 text-center">
-            {secondsRemaining > 0 ? (
+            {secondsRemaining > 0 && !downloadStarted ? (
               <>
                 Download will start in <span className="font-bold">{secondsRemaining}</span>.
+                <button
+                  type="button"
+                  onClick={startDownload}
+                  className="ml-2 cursor-pointer text-sm text-body-500 underline hover:text-primary-500"
+                >
+                  Download now
+                </button>
               </>
             ) : (
               "Your download is starting..."
