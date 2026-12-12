@@ -1,4 +1,5 @@
 type Article = {
+  name: string;
   imageAssetPath: string;
   href: string;
   imageClassNames?: string;
@@ -6,26 +7,25 @@ type Article = {
 
 export const articles: Article[] = [
   {
-    imageAssetPath: "assets/voltcave.png",
-    href: "https://voltcave.com/fan-control-software/?utm_source=rss&utm_medium=rss&utm_campaign=fan-control-software"
+    name: "PCWorld",
+    imageAssetPath: "assets/pcworld.svg",
+    imageClassNames: "brightness-0 invert",
+    href: "https://www.pcworld.com/article/2789958/i-made-one-small-tweak-to-my-gaming-pc-the-payoff-has-been-huge.html"
   },
   {
-    imageAssetPath: "assets/muo.svg",
-    href: "https://www.makeuseof.com/how-to-use-fan-control-to-manage-your-windows-pcs-fan/"
+    name: "TechSpot",
+    imageAssetPath: "assets/techspot-logo.png",
+    imageClassNames: "brightness-0 invert",
+    href: "https://www.techspot.com/article/2974-desktop-software-essentials/#Hardware_Monitoring__Overclocking"
   },
   {
+    name: "Digital Trends",
     imageAssetPath: "assets/digitalTrends.svg",
-    href: "https://www.digitaltrends.com/computing/how-to-use-fan-control/",
-    imageClassNames: "bg-[#000000] rounded-xl p-2"
+    href: "https://www.digitaltrends.com/computing/how-to-use-fan-control/"
   },
   {
+    name: "Tech Guided",
     imageAssetPath: "assets/techguided.png",
-    href: "https://techguided.com/best-fan-control-software/",
-    imageClassNames: "bg-[#000000] rounded-xl p-2 w-24"
-  },
-  {
-    imageAssetPath: "assets/softlay.png",
-    href: "https://www.softlay.com/downloads/remi-fan-control",
-    imageClassNames: "p-2 w-60"
+    href: "https://techguided.com/best-computer-fan-control-software-for-windows/"
   }
 ];

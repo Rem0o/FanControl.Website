@@ -118,7 +118,9 @@ const graph: DocSection = {
         <p>
           Press "Edit" to open up the editor. Left click to add a point, right
           click to remove one. Hover your mouse over a point and use the
-          "Selected Point" input boxes to precisely change its location.
+          "Selected Point" input boxes to precisely change its location. While
+          dragging a point, hold Ctrl for finer adjustments or Shift to lock
+          movement to one axis.
         </p>
 
         <br />

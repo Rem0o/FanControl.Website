@@ -241,10 +241,10 @@ export const IndexPage = () => {
         <div className="mb-10 mt-10 text-4xl font-bold text-body-800 dark:text-body-200">
           Featured articles
         </div>
-        <div className="flex flex-wrap items-center space-x-5 space-y-5 align-text-top">
+        <div className="flex flex-wrap justify-center gap-4">
           {articles.map((article) => {
-            const {imageAssetPath, href: url, imageClassNames} = article;
-            return ArticleReference(imageAssetPath, url, imageClassNames);
+            const {name, imageAssetPath, href: url, imageClassNames} = article;
+            return ArticleReference(name, imageAssetPath, url, imageClassNames);
           })}
         </div>
       </section>
