@@ -22,7 +22,7 @@ const ControlCard = ({
 }) => {
   const enabledState = useState(false);
   const [enabled, _] = enabledState;
-  const background = "bg-body-400";
+  const background = "bg-body-400 dark:bg-body-800/80";
   const [selectedFanCurve, setSelectedFanCurve] = useState("");
 
   return (

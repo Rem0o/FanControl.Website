@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 
 const subscribeToDarkMode = (onStoreChange: () => void) => {
   const observer = new MutationObserver(onStoreChange);
@@ -36,27 +36,6 @@ const useInterval = (delay: number, callback: () => void) => {
     let id = setInterval(tick, delay);
     return () => clearInterval(id);
   }, [delay]);
-};
-
-const useTimeoutBooleanState = (
-  defaultValue: boolean,
-  delay: number
-): [boolean, React.Dispatch<React.SetStateAction<boolean>>] => {
-  const [state, setState] = useState(defaultValue);
-  const timerRef = useRef<NodeJS.Timeout | undefined>(undefined);
-
-  useEffect(() => {
-    if (state) {
-      timerRef.current = setTimeout(() => {
-        setState(false);
-      }, delay);
-    }
-    return () => {
-      clearTimeout(timerRef.current);
-    };
-  }, [state, delay]);
-
-  return [state, setState];
 };
 
 const useRefreshState = (): [number, () => void] => {
@@ -97,7 +76,6 @@ const useCursorGlow = <T extends HTMLElement>() => {
 
 export {
   useInterval,
-  useTimeoutBooleanState,
   useRefreshState,
   useCursorGlow,
   useIsDarkMode

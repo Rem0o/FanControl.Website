@@ -1,9 +1,18 @@
   @reference "./global.css";
 
 .docs ul {
-  @apply my-3;
+  @apply my-3 space-y-2;
 }
 
 .docs ul > li {
   @apply ml-5 list-disc;
+}
+
+.docs {
+  @apply leading-relaxed;
+}
+
+.docs-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: #64748b transparent;
 }

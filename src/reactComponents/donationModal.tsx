@@ -48,7 +48,10 @@ export const DonationModal = ({ exitModal, onDownload }: DonationModalProps) => 
   return (
     <Modal exitModal={exitModal}>
       <div className="flex w-full flex-row">
-        <SpinningLogo className="m-auto h-8 w-8" spinInitially={true} />
+        <SpinningLogo
+          className="m-auto h-8 w-8"
+          initialSpinHoldDuration={2.5}
+        />
       </div>
 
       {onDownload ? (
@@ -110,7 +113,7 @@ export const DonationModal = ({ exitModal, onDownload }: DonationModalProps) => 
           Custom
         </button>
       </div>
-      <div className="flex flex-row space-x-4">
+      <div className="flex w-full flex-wrap justify-center gap-4">
         <PayPalDonateButton amount={amount} />
         <StripeDonateButton amount={stripeAmount} />
       </div>

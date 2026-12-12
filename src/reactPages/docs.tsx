@@ -1,4 +1,4 @@
-import React, { useRef, useState, type JSX } from "react";
+import React, { useEffect, useRef, useState, type JSX } from "react";
 import { twMerge } from "tailwind-merge";
 import {
   mixSensor,
@@ -115,15 +115,17 @@ const ScrollToSection = (
 
 const SideBarDocSection = (section: DocSection, onClick: () => void) => {
   return (
-    <li
-      key={section.key}
-      className="cursor-pointer rounded p-1 hover:bg-body-200 dark:hover:bg-body-700"
-      onClick={() => onClick()}
-    >
-      <div className="flex items-center">
-        {section.icon ? SmallIcon({icon: section.icon}) : ""}
-        <span className="ml-2 align-middle">{section.key}</span>
-      </div>
+    <li key={section.key}>
+      <button
+        type="button"
+        onClick={onClick}
+        className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm text-body-700 hover:bg-body-200 dark:text-body-300 dark:hover:bg-body-800"
+      >
+        {section.icon
+          ? <SmallIcon icon={section.icon} className="h-4 w-4 shrink-0" />
+          : <span aria-hidden="true" className="h-4 w-4 shrink-0" />}
+        <span>{section.key}</span>
+      </button>
     </li>
   );
 };
@@ -132,16 +134,17 @@ const DocSectionComponent = (
   section: DocSection,
   refs: React.RefObject<Map<string, HTMLElement | null>>
 ): JSX.Element => (
-  <div
+  <section
     id={section.key}
     key={section.key}
+    className="scroll-mt-24"
     ref={(el) => {
       refs.current.set(section.key, el);
     }}
   >
     <NiceHeader icon={section.icon} text={section.key}></NiceHeader>
     {section.render()}
-  </div>
+  </section>
 );
 
 const DocSidebarHeader = ({
@@ -149,13 +152,16 @@ const DocSidebarHeader = ({
   onClick
 }: {
   text: string;
-  onClick: Function;
+  onClick: () => void;
 }) => (
-  <h3
-    onClick={() => onClick()}
-    className="mb-2 cursor-pointer rounded p-1 font-medium underline hover:bg-body-200 dark:hover:bg-body-700"
-  >
-    {text}
+  <h3 className="mb-1">
+    <button
+      type="button"
+      onClick={onClick}
+      className="w-full rounded-lg px-3 py-1.5 text-left text-xs font-bold uppercase tracking-wider text-body-600 hover:bg-body-200 dark:text-body-400 dark:hover:bg-body-800"
+    >
+      {text}
+    </button>
   </h3>
 );
 
@@ -171,7 +177,7 @@ const DocHeader = ({
       ref={(el) => {
         refs.current.set(text, el);
       }}
-      className="mx-auto self-center text-left text-3xl font-medium"
+      className="border-t border-body-200 pt-8 text-left text-2xl font-bold text-body-900 dark:border-body-700 dark:text-white sm:text-3xl"
     >
       {text}
     </h2>
@@ -180,50 +186,69 @@ const DocHeader = ({
 
 export const DocsPage = () => {
   const refs = useRef(new Map<string, HTMLElement>());
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    closeButtonRef.current?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      menuButtonRef.current?.focus({ preventScroll: true });
+    };
+  }, [mobileMenuOpen]);
+
   return (
-    <div className="flex">
-      {/* Hamburger button - visible on small screens when sidebar is closed */}
+    <div className="flex min-w-0">
       <button
+        ref={menuButtonRef}
         onClick={() => setMobileMenuOpen(true)}
         className={twMerge(
-          "fixed left-4 top-16 z-50 flex h-10 w-10 flex-col items-center justify-center rounded-lg bg-body-300 p-2 shadow-lg transition-all hover:bg-body-400 dark:bg-body-800 dark:hover:bg-body-700 lg:hidden",
+          "fixed bottom-4 left-4 z-40 flex items-center gap-2 rounded-lg border border-body-300 bg-white px-4 py-2 text-sm font-semibold text-body-900 shadow-lg hover:bg-body-100 dark:border-body-600 dark:bg-body-800 dark:text-white dark:hover:bg-body-700 lg:hidden",
           mobileMenuOpen ? "hidden" : ""
         )}
-        aria-label="Open menu"
+        aria-controls="docs-menu"
+        aria-expanded={mobileMenuOpen}
       >
-        <span className="mb-1 h-0.5 w-6 bg-body-900 dark:bg-body-100"></span>
-        <span className="mb-1 h-0.5 w-6 bg-body-900 dark:bg-body-100"></span>
-        <span className="h-0.5 w-6 bg-body-900 dark:bg-body-100"></span>
+        <span aria-hidden="true" className="flex flex-col gap-1">
+          <span className="h-0.5 w-4 bg-current" />
+          <span className="h-0.5 w-4 bg-current" />
+          <span className="h-0.5 w-4 bg-current" />
+        </span>
+        Contents
       </button>
 
-      {/* Overlay - visible on small screens when menu is open */}
-      <div
+      <button
+        type="button"
         className={twMerge(
           "fixed inset-0 z-40 bg-black/50 transition-opacity lg:hidden",
-          mobileMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+          mobileMenuOpen ? "opacity-100" : "invisible pointer-events-none opacity-0"
         )}
+        aria-label="Close documentation menu"
+        tabIndex={mobileMenuOpen ? 0 : -1}
         onClick={() => setMobileMenuOpen(false)}
-      ></div>
+      />
 
-      {/* Left column with elements */}
-      <div
+      <nav
+        id="docs-menu"
+        aria-label="Documentation contents"
         className={twMerge(
-          "w-fit overflow-y-auto border-r-2 border-body-200 bg-body-200 px-2 dark:border-body-700 dark:bg-body-950",
-          // Desktop behavior - sticky sidebar
-          "lg:sticky lg:top-[48px] lg:h-[96svh] lg:z-20",
-          // Mobile behavior - fixed overlay that slides in
-          "fixed left-0 top-0 z-50 h-screen pt-4 transition-transform",
-          mobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+          "docs-sidebar fixed left-0 top-0 z-50 h-screen w-64 max-w-[85vw] overflow-y-auto border-r border-body-200 bg-body-100 px-3 py-5 transition-transform dark:border-body-700 dark:bg-body-950",
+          "lg:sticky lg:top-[52px] lg:z-20 lg:h-[calc(100vh-52px)] lg:shrink-0",
+          mobileMenuOpen ? "visible translate-x-0" : "invisible -translate-x-full lg:visible lg:translate-x-0"
         )}
       >
-        <div className="sticky mt-2 flex flex-col">
-          {/* Close button inside sidebar - visible on small screens only */}
+        <div className="flex flex-col">
           <button
+            ref={closeButtonRef}
             onClick={() => setMobileMenuOpen(false)}
-            className="mb-4 flex h-10 w-10 items-center justify-center self-end rounded-lg bg-body-300 p-2 shadow-lg transition-all hover:bg-body-400 dark:bg-body-700 dark:hover:bg-body-600 lg:hidden"
-            aria-label="Close menu"
+            className="mb-4 flex h-9 w-9 items-center justify-center self-end rounded-lg text-body-700 hover:bg-body-200 dark:text-body-200 dark:hover:bg-body-800 lg:hidden"
+            aria-label="Close documentation menu"
           >
             <span className="absolute h-0.5 w-6 rotate-45 bg-body-900 dark:bg-body-100"></span>
             <span className="absolute h-0.5 w-6 -rotate-45 bg-body-900 dark:bg-body-100"></span>
@@ -312,11 +337,10 @@ export const DocsPage = () => {
             )}
           </ul>
         </div>
-      </div>
+      </nav>
 
-      {/* Main section with actual documentation */}
-      <div className="docs mx-10 mb-5 mt-12">
-        <div className="max-w-3xl space-y-16">
+      <div className="docs min-w-0 flex-1 px-6 pb-20 pt-12 text-body-700 sm:px-8 lg:px-12 lg:pt-14 dark:text-body-300">
+        <div className="mx-auto max-w-3xl space-y-14">
           <PageHeader children="Documentation" />
 
           <DocHeader text="Control" refs={refs} />

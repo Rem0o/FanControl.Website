@@ -13,7 +13,7 @@ export const Footer = () => {
 
 export const DevInformation = () => {
   return (
-    <div className="min-w-sm m-auto flex flex-col space-y-2">
+    <div className="m-auto flex w-full min-w-0 flex-col space-y-2 px-4">
       <div className="group flex items-center justify-center">
         <SpinningLogo className="h-10 w-10" />
         <span className="ml-2 self-center text-2xl font-semibold">
@@ -27,7 +27,7 @@ export const DevInformation = () => {
       >
         {consts.urls.email}
       </ExternalLink>
-      <div className="flex items-center justify-center space-x-4 py-4">
+      <div className="flex flex-wrap items-center justify-center gap-4 py-4">
         <PayPalDonateButton />
         <StripeDonateButton />
       </div>

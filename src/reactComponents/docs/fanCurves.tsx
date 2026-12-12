@@ -1,33 +1,21 @@
 import { type DocSection, parameters } from "./docSection";
 import MixFanCurveCard from "../demo/mixFanCurveCard";
-import {
-  createTempSource,
-  createTempSourceRandom,
-  type TemperatureSource
-} from "../demo/temperatureSource";
+import { createSimulatedTempSource } from "../demo/temperatureSource";
+import { useSimulatedTempSources } from "../demo/useSimulatedTempSources";
 import { icons } from "../../common/icons";
-import { useState } from "react";
-import { useInterval } from "../../common/hooks";
 import LinearFanCurveCard from "../demo/linearFanCurveCard";
 import type { FanCurve, LinearFanCurveConfig } from "../demo/fanCurve";
 import Border from "../border";
 import { NiceSmallerHeader } from "../niceHeader";
 import { SmallIcon } from "../icon";
 
+const linearSources = [
+  createSimulatedTempSource("CPU Core", 35, 5, 0.02),
+  createSimulatedTempSource("GPU Core", 40, -5, 0.02)
+];
+
 const DocDemoLinearFanCurveCard = () => {
-  const updateSources = (): [TemperatureSource, TemperatureSource] => [
-    createTempSourceRandom("CPU Core", 25, 75),
-    createTempSourceRandom("GPU Core", 30, 70)
-  ];
-
-  const [sources, setSources] = useState([
-    createTempSource("CPU Core", 35),
-    createTempSource("GPU Core", 40)
-  ]);
-
-  useInterval(3000, () => {
-    setSources(updateSources());
-  });
+  const sources = useSimulatedTempSources(linearSources);
 
   const linearFanCurve: LinearFanCurveConfig = {
     minimumTemp: 30,
@@ -48,6 +36,7 @@ const DocDemoLinearFanCurveCard = () => {
 
 const rpmMode: DocSection = {
   key: "RPM mode",
+  icon: icons.fan,
   render: () => (
     <p>
       All fan curves can be used in RPM mode from their <SmallIcon icon={icons.threeDot} className="inline align-middle" /> menu. Instead of outputting a % value, it will output a target RPM
@@ -142,20 +131,13 @@ const graph: DocSection = {
   }
 };
 
+const mixSources = [
+  createSimulatedTempSource("a", 50, 5, 0.02),
+  createSimulatedTempSource("b", 50, -5, 0.02)
+];
+
 const DocDemoMixFanCurveCard = () => {
-  const updateSources = (): [TemperatureSource, TemperatureSource] => [
-    createTempSourceRandom("a", 30, 70),
-    createTempSourceRandom("b", 30, 70)
-  ];
-
-  const [sources, setSources] = useState([
-    createTempSource("a", 50),
-    createTempSource("b", 50)
-  ]);
-
-  useInterval(3000, () => {
-    setSources(updateSources());
-  });
+  const sources = useSimulatedTempSources(mixSources);
 
   // we mock random fan curves that outputs the temperature source as the %
   const mockedFanCurves: FanCurve[] = [

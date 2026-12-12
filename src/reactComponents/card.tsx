@@ -1,9 +1,7 @@
 import { twMerge } from "tailwind-merge";
 
 const defaultClass =
-  "h-fit w-fit rounded-2xl bg-white/80 backdrop-blur-md p-4 text-body-800 shadow-lg hover:shadow-xl transition-all duration-300 border border-body-200/50";
-const darkDefaultClass =
-  "dark:bg-body-800/80 dark:text-body-100 dark:border-body-700/50 dark:shadow-body-950/50";
+  "w-fit rounded-2xl border border-white/10 bg-primary-700 p-4 text-white shadow-lg";
 
 const Card = (
   props: React.DetailedHTMLProps<
@@ -15,7 +13,7 @@ const Card = (
   return (
     <div
       {...restOfProps}
-      className={twMerge(defaultClass, darkDefaultClass, className)}
+      className={twMerge(defaultClass, className)}
     >
       {children}
     </div>
