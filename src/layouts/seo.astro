@@ -7,14 +7,26 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const pageTitle = `Fan Control - ${title}`;
+const pageDescription = description ?? seo.description;
+const pageUrl = new URL(Astro.url.pathname, seo.siteUrl).href;
 ---
 
-<title>Fan Control - {title}</title>
-<meta name="description" content={ description ?? seo.description} />
+<title>{pageTitle}</title>
+<meta name="description" content={pageDescription} />
 <meta name="image" content={seo.image} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={seo.title} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={pageDescription} />
+<meta property="og:url" content={pageUrl} />
+<meta property="og:image" content={seo.image} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1076" />
+<meta property="og:image:height" content="705" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={seo.title} />
-<meta name="twitter:url" content={seo.siteUrl} />
-<meta name="twitter:description" content={seo.description} />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:url" content={pageUrl} />
+<meta name="twitter:description" content={pageDescription} />
 <meta name="twitter:image" content={seo.image} />
 <meta name="twitter:creator" content={seo.twitterUsername} />
