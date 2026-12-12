@@ -4,7 +4,6 @@ import { twMerge } from "tailwind-merge";
 import { SpinningLogo } from "../reactComponents/spinningLogo";
 import { Icon } from "../reactComponents/icon";
 import { icons } from "../common/icons";
-import { useIsDarkMode } from "../common/hooks";
 
 const links = [
   { url: "/", title: "Home" },
@@ -25,7 +24,6 @@ const NavBar = (
   props: HTMLAttributes<HTMLElement> & { pageTitle?: string }
 ) => {
   const { pageTitle, className, ...restOfProps } = props;
-  const isDark = useIsDarkMode();
   const navRef = useRef<HTMLElement>(null);
   const brandRef = useRef<HTMLDivElement>(null);
   const [showHomeBrand, setShowHomeBrand] = useState(false);
@@ -78,15 +76,8 @@ const NavBar = (
   const hideBrand = !pageTitle && !showHomeBrand;
 
   const toggleDarkMode = () => {
-    const newDarkMode = !isDark;
-
-    if (newDarkMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("darkMode", "true");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("darkMode", "false");
-    }
+    const isDark = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("darkMode", String(isDark));
   };
 
   return (
@@ -146,7 +137,8 @@ const NavBar = (
             className="ml-2 cursor-pointer rounded-lg p-2 transition-all duration-200 hover:bg-primary-600/10 hover:text-primary-600 dark:hover:text-primary-400"
             aria-label="Toggle dark mode"
           >
-            <Icon icon={isDark ? icons.sun : icons.moon} className="h-6 w-6" />
+            <Icon icon={icons.moon} className="h-6 w-6 dark:hidden" />
+            <Icon icon={icons.sun} className="hidden h-6 w-6 dark:block" />
           </button>
         </li>
       </ul>

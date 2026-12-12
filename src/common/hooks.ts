@@ -1,26 +1,4 @@
-import React, { useState, useSyncExternalStore } from "react";
-
-const subscribeToDarkMode = (onStoreChange: () => void) => {
-  const observer = new MutationObserver(onStoreChange);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"]
-  });
-
-  return () => observer.disconnect();
-};
-
-const getIsDarkMode = () =>
-  document.documentElement.classList.contains("dark");
-
-const getServerIsDarkMode = () => false;
-
-const useIsDarkMode = () =>
-  useSyncExternalStore(
-    subscribeToDarkMode,
-    getIsDarkMode,
-    getServerIsDarkMode
-  );
+import React, { useState } from "react";
 
 const useInterval = (delay: number, callback: () => void) => {
   const savedCallback = React.useRef(() => {});
@@ -77,6 +55,5 @@ const useCursorGlow = <T extends HTMLElement>() => {
 export {
   useInterval,
   useRefreshState,
-  useCursorGlow,
-  useIsDarkMode
+  useCursorGlow
 };
