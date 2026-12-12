@@ -1,7 +1,6 @@
 import { useState } from "react";
 import consts from "../common/consts";
 import { icons } from "../common/icons";
-import { useIsDarkMode } from "../common/hooks";
 import { ArticleReference } from "../reactComponents/articles/articlesReference";
 import { articles } from "../reactComponents/articles/articles";
 import { DemoMixFanCurveCard } from "../reactComponents/demo/demoMixFanCurveCard";
@@ -15,7 +14,6 @@ import { versionInfo } from "../reactComponents/services/versionService";
 import { SpinningLogo } from "../reactComponents/spinningLogo";
 
 export const IndexPage = () => {
-  const isDarkMode = useIsDarkMode();
   const [showDonationModal, setShowDonationModal] = useState(false);
   const [showDownloadModal, setShowDownloadModal] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
@@ -86,12 +84,12 @@ export const IndexPage = () => {
         </div>
 
         <div className="min-w-0">
-          <div className="overflow-hidden rounded-2xl border border-body-300 bg-body-900 shadow-xl dark:border-body-700">
-            <img
-              className="block h-auto w-full"
-              width={1037}
-              src={`assets/main_${isDarkMode ? "dark" : "light"}.png`}
-              alt="Fan Control interface showing fan controls, speeds and curves"
+          <div className="overflow-hidden rounded-2xl border border-body-300 bg-body-200 shadow-xl dark:border-body-700 dark:bg-body-800">
+            <div
+              role="img"
+              aria-label="Fan Control interface showing fan controls, speeds and curves"
+              style={{ aspectRatio: "1076 / 705" }}
+              className="w-full bg-[url('/assets/main_light.png')] bg-cover bg-center dark:bg-[url('/assets/main_dark.png')]"
             />
           </div>
           <p className="mt-3 text-right text-xs text-body-500 dark:text-body-400">
