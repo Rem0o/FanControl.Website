@@ -1,39 +1,68 @@
 import { ExternalLink } from "../reactComponents/links";
-import consts from "../common/consts";
-import { PageHeader } from "../reactComponents/pageHeader";
 import Border from "../reactComponents/border";
-import { NiceHeader } from "../reactComponents/niceHeader";
-import { icons } from "../common/icons";
+import consts from "../common/consts";
+
+const projects = [
+  {
+    name: "LibreHardwareMonitor",
+    description: "Hardware monitoring and control at the foundation of Fan Control.",
+    url: consts.urls.lhmGithubPageUrl
+  },
+  {
+    name: "NvAPIWrapper",
+    description: "A .NET wrapper for NVIDIA's NVAPI.",
+    url: "https://github.com/falahati/NvAPIWrapper"
+  },
+  {
+    name: "ADLXWrapper",
+    description: "C# bindings for AMD's ADLX SDK.",
+    url: "https://github.com/Rem0o/ADLXWrapper"
+  },
+  {
+    name: "Material Design in XAML Toolkit",
+    description: "Material Design controls and styling for WPF.",
+    url: "https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit"
+  }
+];
 
 export const AboutPage = () => {
   return (
-    <div className="animate-fade-in">
-      <div className="ml-5 mt-12 flex">
-        <PageHeader children="About" />
+    <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24">
+      <div className="max-w-3xl text-left">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-300">
+          About
+        </p>
+        <h1 className="mt-4 text-4xl font-bold tracking-tight text-body-900 dark:text-white sm:text-5xl">
+          About Fan Control
+        </h1>
+        <p className="mt-5 text-lg leading-relaxed text-body-700 dark:text-body-300">
+          Fan Control builds on the work of developers and projects across the
+          community.
+        </p>
       </div>
 
-      <div className="flex flex-wrap gap-6 p-5">
-        <Border className="max-w-xl glass backdrop-blur-md transform transition-all duration-300 hover:scale-105 hover:shadow-glow">
-          <NiceHeader text="Powered by:" icon={icons.github} />
-          <ul className="ml-6 mt-5 space-y-3 list-disc text-body-700 dark:text-body-300">
-            {[
-              consts.urls.lhmGithubPageUrl,
-              "https://github.com/falahati/NvAPIWrapper",
-              "https://github.com/Rem0o/ADLXWrapper",
-              "https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit"
-            ].map((x, i) => (
-              <li key={i} className="break-all">
-                <ExternalLink 
-                  href={x}
-                  className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium underline underline-offset-2 transition-colors"
+      <section className="mt-12 text-left">
+        <h2 className="text-2xl font-bold text-body-900 dark:text-white">
+          Powered by
+        </h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {projects.map((project) => (
+            <Border as="article" key={project.url}>
+              <h3 className="text-xl font-semibold text-body-900 dark:text-white">
+                <ExternalLink
+                  href={project.url}
+                  className="text-primary-700 decoration-primary-400/60 underline-offset-4 transition-colors dark:text-primary-200"
                 >
-                  {x}
+                  {project.name}
                 </ExternalLink>
-              </li>
-            ))}
-          </ul>
-        </Border>
-      </div>
+              </h3>
+              <p className="mt-3 leading-relaxed text-body-700 dark:text-body-300">
+                {project.description}
+              </p>
+            </Border>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };

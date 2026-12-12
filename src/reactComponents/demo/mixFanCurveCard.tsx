@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { icons } from "../../common/icons";
+import Card from "../card";
 import Select from "../select";
 import {
   createMixFanCurve,
@@ -13,11 +14,13 @@ import FanCurveCard from "./fanCurveCard";
 export default function MixFanCurveCard({
   name,
   fanCurves,
-  selectedFanCurvesDefault
+  selectedFanCurvesDefault,
+  showSourceCards
 }: {
   name: string;
   fanCurves: FanCurve[];
   selectedFanCurvesDefault?: string[];
+  showSourceCards?: boolean;
 }) {
   const [selectedFanCurveNames, setSelectedFanCurveNames] = useState(
     selectedFanCurvesDefault ?? fanCurves.map((x) => x.name)
@@ -48,15 +51,16 @@ export default function MixFanCurveCard({
           ?.name ?? "Average")
       : selectedFunction.name;
 
-  return (
+  const card = (
     <FanCurveCard iconPath={icons.mix} fanCurve={fanCurve}>
       <Select
+        aria-label="Mix function"
         onChange={(e) =>
           setSelectedFunction(mixFunctions[e.target.selectedIndex])
         }
         value={fanCurve.selectedMixFunction.name}
         className="text-accent"
-        labelClassName="" label="Function"
+        label="Function"
       >
         {mixFunctions.map((f) => {
           return (
@@ -67,10 +71,11 @@ export default function MixFanCurveCard({
         })}
       </Select>
       <Select
+        aria-label="Add a fan curve"
         value="default"
         onChange={(e) => addFromIndex(e.target.selectedIndex)}
         label=""
-        className="mt-1"
+        className="mt-2"
       >
         <option key="-1" disabled value="default">
           Add a fan curve...
@@ -80,32 +85,59 @@ export default function MixFanCurveCard({
         ))}
       </Select>
 
-      {selectedFanCurves.map((x, i) => (
+      {selectedFanCurves.map((x) => (
         <div
-          key={i}
+          key={x.name}
           className={twMerge(
-            "my-2 ml-2 flex items-center justify-between text-sm",
+            "mt-1 flex items-center justify-between gap-2 pl-1 text-xs tabular-nums",
             suffix == x.name || selectedFunction.name == "Average"
-              ? "text-accent"
+              ? "font-medium text-accent"
               : ""
           )}
         >
-          <div>
+          <div className="min-w-0">
             <span className="mr-1">○</span> <span>{x.name}</span>
-            <span> ({x.getValue()} %)</span>
+            <span className="whitespace-nowrap"> ({x.getValue()} %)</span>
           </div>
           <button
+            aria-label={`Remove ${x.name}`}
             onClick={() =>
               setSelectedFanCurveNames(
                 selectedFanCurveNames.filter((f) => f != x.name)
               )
             }
-            className="float-right cursor-pointer rounded border-2 border-transparent px-2 py-0.5 text-xs font-semibold text-accent transition-all duration-300 hover:scale-110 hover:border-accent hover:shadow-md"
+            className="shrink-0 cursor-pointer rounded px-2 py-1 text-xs font-semibold text-accent hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
             X
           </button>
         </div>
       ))}
     </FanCurveCard>
+  );
+
+  if (!showSourceCards) return card;
+
+  return (
+    <div className="flex flex-col items-center gap-2 min-[400px]:flex-row min-[400px]:items-stretch">
+      {card}
+      <div className="grid grid-cols-3 gap-2 min-[400px]:grid-cols-1 min-[400px]:grid-rows-3">
+        {fanCurves.map((curve) => (
+          <Card
+            key={curve.name}
+            className="flex w-[76px] flex-col justify-between gap-2 rounded-xl p-2.5 text-left shadow-md"
+          >
+            <div className="flex items-center gap-1 text-sm font-semibold">
+              <svg aria-hidden="true" className="h-4 w-4 shrink-0" viewBox="0 0 24 24">
+                <path fill="currentColor" d={icons.graph} />
+              </svg>
+              {curve.name}
+            </div>
+            <div className="text-xs tabular-nums">
+              {curve.getValue()} %
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
   );
 }

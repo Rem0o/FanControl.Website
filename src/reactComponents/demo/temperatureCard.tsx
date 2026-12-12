@@ -11,7 +11,7 @@ const icon = (
 );
 
 const TemperatureCard = (temperatureSource: TemperatureSource) => {
-  const background = "bg-body-400";
+  const background = "bg-body-400 dark:bg-body-800/80";
 
   return (
     <Card className={background}>

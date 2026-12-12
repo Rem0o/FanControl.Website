@@ -3,19 +3,28 @@ import { useState, useEffect, useRef } from "react";
 import { icons } from "../common/icons";
 
 interface Props {
-  spinInitially?: boolean;
+  initialSpinHoldDuration?: number;
 }
 
 const SpinningLogo = (props: React.SVGProps<SVGSVGElement> & Props) => {
-  const { onMouseEnter, onMouseLeave, className, viewBox, spinInitially, ...restOfProps } = props;
+  const {
+    onMouseEnter,
+    onMouseLeave,
+    className,
+    viewBox,
+    initialSpinHoldDuration = 0,
+    ...restOfProps
+  } = props;
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
   const animationRef = useRef<number>(0);
-  const velocityRef = useRef<number>(spinInitially ? 360 : 0); // degrees per second
+  const velocityRef = useRef<number>(initialSpinHoldDuration > 0 ? 360 : 0); // degrees per second
   const lastTimeRef = useRef<number>(0);
-  const initialSpinTimeRef = useRef<number>(spinInitially ? 2.5 : 0); // seconds to spin initially
+  const initialSpinTimeRef = useRef<number>(initialSpinHoldDuration);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const maxVelocity = 360; // degrees per second
     const acceleration = 720; // degrees per second squared
     const deceleration = 540; // degrees per second squared

@@ -1,19 +1,15 @@
+import type { ComponentPropsWithoutRef } from "react";
 import { twMerge } from "tailwind-merge";
 
-const defaultClass = "rounded-2xl border-2 border-body-300 dark:border-body-700/60 p-6 bg-white/50 dark:bg-body-800/50 backdrop-blur-sm transition-all duration-300";
+const defaultClass =
+  "rounded-2xl border border-body-200 bg-white/70 p-6 text-left dark:border-body-700 dark:bg-body-900/70";
 
-const Border = (
-  props: React.DetailedHTMLProps<
-    React.HTMLAttributes<HTMLDivElement>,
-    HTMLDivElement
-  >
-) => {
-  const { children, className, ...restOfProps } = props;
-  return (
-    <div {...restOfProps} className={twMerge(defaultClass, className)}>
-      {children}
-    </div>
-  );
+type BorderProps = ComponentPropsWithoutRef<"div"> & {
+  as?: "div" | "article";
+};
+
+const Border = ({ as: Element = "div", className, ...props }: BorderProps) => {
+  return <Element {...props} className={twMerge(defaultClass, className)} />;
 };
 
 export default Border;

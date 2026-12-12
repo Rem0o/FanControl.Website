@@ -1,13 +1,12 @@
 import type { SvgIcon } from "../common/icons";
-import { BigIcon } from "./icon";
+import { Icon } from "./icon";
 
 const NiceHeader = ({ icon, text }: { icon?: SvgIcon; text: string }) => {
   return (
-    <h2 className="mb-4 flex items-center text-left group">
-      {icon ? BigIcon( {icon: icon, className: "mr-4 text-primary-600 dark:text-primary-400"}) : <></>}
-
-      <span className="align-middle text-2xl font-bold bg-linear-to-r from-body-800 to-body-600 dark:from-body-100 dark:to-body-300 bg-clip-text text-transparent">{text}</span>
-    </h2>
+    <h3 className="mb-4 flex items-center gap-3 text-left text-xl font-semibold text-body-900 dark:text-white">
+      {icon && <Icon icon={icon} className="h-7 w-7 shrink-0 text-primary-600 dark:text-primary-300" />}
+      <span>{text}</span>
+    </h3>
   );
 };
 
@@ -19,11 +18,11 @@ const NiceSmallerHeader = ({
   text: string;
 }) => {
   return (
-    <h3 className="mb-3 flex items-center text-left group">
-      {icon ? BigIcon({ icon: icon, className: "mr-3 text-primary-600 dark:text-primary-400"}) : <></>}
+    <h4 className="mb-3 flex items-center text-left">
+      {icon && <Icon icon={icon} className="mr-3 text-primary-600 dark:text-primary-300" />}
 
-      <span className="align-middle text-xl font-semibold text-body-800 dark:text-body-200">{text}</span>
-    </h3>
+      <span className="text-lg font-semibold text-body-800 dark:text-body-200">{text}</span>
+    </h4>
   );
 };
 

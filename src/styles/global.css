@@ -30,6 +30,53 @@ body {
   overscroll-behavior: none;
 }
 
+.hero-headline-cycle {
+  display: grid;
+}
+
+.hero-headline-cycle > span {
+  grid-area: 1 / 1;
+}
+
+.hero-headline-cooling {
+  animation: headline-cooling 4.5s ease both;
+}
+
+.hero-headline-quiet {
+  animation: headline-quiet 4.5s ease both;
+}
+
+.hero-headline-way {
+  animation: headline-way 4.5s ease both;
+}
+
+@keyframes headline-cooling {
+  0%, 41.6% { opacity: 1; transform: translateY(0); }
+  47.2%, 100% { opacity: 0; transform: translateY(-0.18em); }
+}
+
+@keyframes headline-quiet {
+  0%, 42.4% { opacity: 0; transform: translateY(0.18em); }
+  48.8%, 68% { opacity: 1; transform: translateY(0); }
+  73.6%, 100% { opacity: 0; transform: translateY(-0.18em); }
+}
+
+@keyframes headline-way {
+  0%, 68.8% { opacity: 0; transform: translateY(0.18em); }
+  76%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-headline-cooling,
+  .hero-headline-quiet {
+    display: none;
+  }
+
+  .hero-headline-way {
+    animation: none;
+  }
+}
+
 /* ─────────────────────────────────────────────────────────
    Custom Scrollbar
    ───────────────────────────────────────────────────────── */
