@@ -15,9 +15,10 @@ const SpinningLogo = (props: React.SVGProps<SVGSVGElement> & Props) => {
     initialSpinHoldDuration = 0,
     ...restOfProps
   } = props;
-  const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
   const animationRef = useRef<number>(0);
+  const rotationRef = useRef(0);
+  const svgRef = useRef<SVGSVGElement>(null);
   const velocityRef = useRef<number>(initialSpinHoldDuration > 0 ? 360 : 0); // degrees per second
   const lastTimeRef = useRef<number>(0);
   const initialSpinTimeRef = useRef<number>(initialSpinHoldDuration);
@@ -50,7 +51,11 @@ const SpinningLogo = (props: React.SVGProps<SVGSVGElement> & Props) => {
 
       // Update rotation based on current velocity
       if (velocityRef.current > 0 || isSpinning || initialSpinTimeRef.current > 0) {
-        setRotation((prev) => (prev + velocityRef.current * deltaTime) % 360);
+        // Mutate the SVG directly instead of triggering a React render per frame.
+        rotationRef.current = (rotationRef.current + velocityRef.current * deltaTime) % 360;
+        if (svgRef.current) {
+          svgRef.current.style.transform = `rotate(${rotationRef.current}deg)`;
+        }
         animationRef.current = requestAnimationFrame(animate);
       }
     };
@@ -70,6 +75,7 @@ const SpinningLogo = (props: React.SVGProps<SVGSVGElement> & Props) => {
 
   return (
     <svg
+      ref={svgRef}
       onMouseEnter={(e) => {
         setIsSpinning(true);
         if (onMouseEnter) {
@@ -83,9 +89,6 @@ const SpinningLogo = (props: React.SVGProps<SVGSVGElement> & Props) => {
         }
       }}
       className={twMerge(`h-10 w-10`, className)}
-      style={{
-        transform: `rotate(${rotation}deg)`
-      }}
       viewBox={viewBox ? viewBox : "0 0 24 24"}
       {...restOfProps}
     >
